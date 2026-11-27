@@ -1,0 +1,25 @@
+# Copyrighted game binaries & assets (BYOA - Bring Your Own Assets)
+*.exe
+*.dll
+*.npk
+*.dds
+*.tga
+*.wav
+*.ogg
+*.n2
+*.tcl
+*.log
+RisingEagle.exe.original
+RisingEagle.exe.bak*
+
+# Local config & build artifacts
+launcher_settings.txt
+__pycache__/
+*.pyc
+build/
+out/
+*.o
+*.obj
+*.lib
+*.pdb
+ghidra_proj/
