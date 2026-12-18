@@ -121,3 +121,17 @@
 - [GAMESPY_AND_PATCHES.md](file:///E:/STORAGE/Heavy_Archives/Rising%20Eagle%20(2008)%20Preservation/intel/GAMESPY_AND_PATCHES.md) — Technical patch reference.
 - [project-rising-eagle.md](file:///E:/Obsidian%20Vault/Wiki/entities/project-rising-eagle.md) & [log.md](file:///E:/Obsidian%20Vault/Wiki/log.md) — Obsidian Knowledge Vault entity & append-only audit trail.
 - Scratch diagnostics left on `E:\scratch\`: `ghidra_decompiled.c`, `ghidra_map_flow.c`, `verify_live_launch.py`, `inspect_game_state.py`, `inspect_live_guiserver.py`, `trace_flow.py`.
+
+---
+
+## 7. C++ Source Reconstruction & Integration Build (`src_reconstructed/`, Phases 0–7)
+
+Full phase-by-phase breakdown lives in `RE_EXECUTION_PLAN.md` and `NEBULA_DELTAS.md`.
+
+- **Phase 0 (Binary Map):** Exported `13,675` functions and `342` embedded source-path strings via headless Ghidra 12.1.4 (`E:\scratch\agent\functions.tsv`, `source_path_xrefs.tsv`).
+- **Phases 1–5 (`116` Proprietary TUs):** Reconstructed `network/` (`nnetnode`, `nnetserver`), `frontline/` (`crc`, `crypt_blowfish`, `nsettings`, `nfsm`, `ngameserver`), `crowd/` (`18/18` gameplay/terrain files), `gui/` (`73/73` widgets, menus, and HUD screens), `nopenal/`, `physiq/`, `nature/`, `devsvr/`, and `sdkmodule/` stubs — all with compile-time `sizeof`/`offsetof` assertions verified against decompiles.
+- **Phase 6 (`NEBULA_DELTAS.md`):** Vendored Radon Labs Nebula2 (`vendor\nebuladevice2\`, `3,369` files) and diffed all `123` `src/` and `79` unique `inc/` files (`0` `STOCK_CANDIDATE_UNDIFFED` remaining). Reconstructed all `9` custom Nebula2 extension/delta TUs under `src_reconstructed\nebula2\`.
+- **Phase 7 (`build_reconstructed.ps1`):** Archived `216` object files (`116` proprietary + `9` custom Nebula2 ext + `89` stock Nebula2 core + `2` bridge/stub TUs) into `build\libRisingEagle.a` and statically linked `build\RisingEagle_re_smoke.exe` (`i686-w64-mingw32-g++`, `0` ODR duplicates, `0` unresolved symbols).
+  - **Smoke Verification (`SMOKE_PASS`):** Verified `nKernelServer` boot/teardown, `nCrc16==0x914B` / `nCrc32==0xCBF43926` / `nCrc16File`, `CCryptBlowfish` 16->24->16 round-trip, and all 6 custom Nebula2 extensions.
+  - **Remaining Link-Closure Stubs (`re_unresolved_stubs.cc`):** `730` total (`569` `UNVERIFIED_PROPRIETARY_THUNK`, `59` `EXTERN_DATA_GLOBALS`, `41` `EXT_KARMA_OPCODE`, `22` `NEBULA2_UNCOMPILED_SUBSYSTEM`, `15` `EXT_OPENAL`, `14` `EXT_D3D9_DSOUND`, `10` `EXT_HAWKNL`).
+- **Publishing Decision (`2026-12-19`):** Keep `AvivnOS/RisingEagle-Preservation` as a single **BYOA** repository (do not split prematurely while stars/forks are `0`): `tools/` + 1-click GitHub Release (pre-built launcher + automatic `DXVK` fetch) remains the playable path for users, while `src_reconstructed/` joins the same repo with `vendor/nebuladevice2` as a pinned git submodule + `nstring.h` patch + `windows-latest` CI smoke test.

@@ -1,0 +1,41 @@
+name: Build & Smoke Test (src_reconstructed)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-smoke:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned Nebula2 baseline (Teivaz/nebula2)
+        uses: actions/checkout@v4
+        with:
+          repository: Teivaz/nebula2
+          ref: 7485dd43209183c9b10fad026049498fe770549a
+          path: vendor/nebuladevice2
+
+      - name: Install 32-bit llvm-mingw (i686-w64-mingw32-g++)
+        shell: pwsh
+        run: |
+          $url = "https://github.com/mstorsjo/llvm-mingw/releases/download/20250402/llvm-mingw-20250402-msvcrt-x86_64.zip"
+          $zip = "$env:RUNNER_TEMP\llvm-mingw.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath "$env:RUNNER_TEMP\mingw" -Force
+          $bin = (Get-ChildItem "$env:RUNNER_TEMP\mingw" -Directory | Select-Object -First 1).FullName + "\bin"
+          echo "MINGW_BIN=$bin" >> $env:GITHUB_ENV
+          echo "$bin" >> $env:GITHUB_PATH
+
+      - name: Build libRisingEagle.a & RisingEagle_re_smoke.exe
+        shell: pwsh
+        run: ./build_reconstructed.ps1
+
+      - name: Run headless smoke test
+        shell: pwsh
+        run: ./build/RisingEagle_re_smoke.exe
