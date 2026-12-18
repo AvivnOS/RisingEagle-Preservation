@@ -41,10 +41,6 @@ Clean-room binary patcher, GameSpy-free Direct-IP (`UDP 29023`) launcher, revers
 
 ## Track 2: Reconstructed C++ Source & RE Kit (`src_reconstructed/`)
 
-<p align="center">
-  <img src="assets/re-blueprint-art.png" alt="Reverse Engineering & Source Reconstruction Concept Art" width="100%" />
-</p>
-
 ### What Is Reconstructed
 
 | Module | Files | Non-Comment Lines | Notes |
@@ -94,7 +90,7 @@ Clean-room binary patcher, GameSpy-free Direct-IP (`UDP 29023`) launcher, revers
 
 ## Repository Structure
 
-- **`assets/`** — Original artwork (`hero-banner.png`, `re-blueprint-art.png`) and vector diagram (`architecture.svg`).
+- **`assets/`** — `hero-banner.png` and vector diagram (`architecture.svg`).
 - **`tools/`** — `install_patch.ps1`, `patch_rising_eagle.py`, `Launcher.cs`, `build_launcher.bat`, `play.bat`.
 - **`src_reconstructed/`** — 156 reconstructed C++ files across 10 modules + smoke test & transparent stub boundary.
 - **`docs/`** — `OPEN_SOURCE_RE_BLUEPRINT.md`, `GAMESPY_AND_PATCHES.md`, `ENGINEERING_SESSION_LOG.md`, `ARCHITECTURE_AND_CLASSES.md`, `ROADMAP_AND_MODDING_GUIDE.md`, `RISING_EAGLE_INTEL_REPORT.md`, and `data/`.
